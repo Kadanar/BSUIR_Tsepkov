@@ -1,0 +1,24 @@
+@await Component.InvokeAsync("Cart")
+
+<div class="dropdown ms-4 nav-color">
+    <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton"
+            data-bs-toggle="dropdown" aria-expanded="false">
+        user@mail.ru
+        <img src="~/images/default-profile-picture.svg" width="30" alt="User" class="rounded" />
+    </button>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton">
+        <li>
+            <span class="dropdown-item-text">
+                <img src="~/images/default-profile-picture.svg" width="50" alt="User" class="rounded" />
+                user@mail.ru
+            </span>
+        </li>
+        <li><hr class="dropdown-divider" /></li>
+        <li>
+            <form id="logoutForm" class="form-inline" method="post"
+                  asp-area="" asp-controller="Account" asp-action="LogOut">
+                <button id="logout" type="submit" class="nav-link btn btn-link text-dark ms-2">Logout</button>
+            </form>
+        </li>
+    </ul>
+</div>

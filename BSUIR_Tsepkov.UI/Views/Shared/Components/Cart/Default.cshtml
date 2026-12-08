@@ -1,0 +1,4 @@
+<a asp-area="" asp-controller="Cart" asp-action="Index" class="navbar-text ms-auto">
+    @(((decimal)ViewData["TotalPrice"]!).ToString("0.00")) руб
+    <i class="fa-solid fa-cart-shopping"></i> (@ViewData["Count"])
+</a>

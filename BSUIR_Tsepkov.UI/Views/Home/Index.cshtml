@@ -1,0 +1,68 @@
+@{
+    ViewBag.Title = "Index";
+    var received = ViewData["Received"] as List<string>;
+}
+
+<h1>@ViewData["Header"]</h1>
+
+<form asp-controller="Home" asp-action="Index" method="post">
+    <div class="row mb-2">
+        <div class="col-sm-10 offset-sm-2">
+            <select class="form-select" name="item">
+                <option value="1" selected>Item 1</option>
+                <option value="2">Item 2</option>
+                <option value="3">Item 3</option>
+            </select>
+        </div>
+    </div>
+    <div class="row mb-2">
+        <div class="col-sm-10 offset-sm-2">
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="check1" name="check1" value="on" />
+                <label class="form-check-label" for="check1">Чек-бокс 1</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="check2" name="check2" value="on" />
+                <label class="form-check-label" for="check2">Чек-бокс 2</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" id="radio1" name="radio" value="1" checked />
+                <label class="form-check-label" for="radio1">Радио-1</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" id="radio2" name="radio" value="2" />
+                <label class="form-check-label" for="radio2">Радио-2</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" id="radio3" name="radio" value="3" />
+                <label class="form-check-label" for="radio3">Радио-3</label>
+            </div>
+        </div>
+    </div>
+    <div class="row mb-2">
+        <label for="login" class="col-sm-2 col-form-label">Логин:</label>
+        <div class="col-sm-10">
+            <input type="email" class="form-control" id="login" name="login" />
+        </div>
+    </div>
+    <div class="row mb-2">
+        <label for="password" class="col-sm-2 col-form-label">Пароль:</label>
+        <div class="col-sm-10">
+            <input type="password" class="form-control" id="password" name="password" />
+        </div>
+    </div>
+    <button type="submit" class="btn btn-info">Отправить</button>
+</form>
+
+@if (received != null)
+{
+    <div class="alert alert-secondary mt-3">
+        <strong>Получено сервером:</strong>
+        <ul class="mb-0">
+            @foreach (var line in received)
+            {
+                <li>@line</li>
+            }
+        </ul>
+    </div>
+}
