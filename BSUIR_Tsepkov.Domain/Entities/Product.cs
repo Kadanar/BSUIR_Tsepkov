@@ -14,7 +14,7 @@ namespace BSUIR_Tsepkov.Domain.Entities
         public string Name { get; set; } = string.Empty;
 
         [Display(Name = "Описание")]
-        public string Description { get; set; } = string.Empty;
+        public string? Description { get; set; }
 
         [Range(0.01, 100000, ErrorMessage = "Цена должна быть больше нуля")]
         [Display(Name = "Цена, руб")]

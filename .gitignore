@@ -487,3 +487,10 @@ $RECYCLE.BIN/
 *.db
 *.db-shm
 *.db-wal
+
+# Serilog
+Logs/
+
+# Аватары пользователей
+BSUIR_Tsepkov.UI/wwwroot/images/avatars/*
+!BSUIR_Tsepkov.UI/wwwroot/images/avatars/.gitkeep

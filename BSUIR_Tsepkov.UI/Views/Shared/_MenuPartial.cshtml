@@ -10,6 +10,9 @@
        asp-area="" asp-controller="Home" asp-action="Index">КР 1</a>
     <a class="nav-item nav-link @(area == "" && controller == "product" ? "active" : "")"
        asp-area="" asp-controller="Product" asp-action="Index">Каталог</a>
-    <a class="nav-item nav-link @(area == "admin" ? "active" : "")"
-       asp-area="Admin" asp-page="/Index">Администрирование</a>
+    @if (User.IsInRole("POWER-USER"))
+    {
+        <a class="nav-item nav-link @(area == "admin" ? "active" : "")"
+           asp-area="Admin" asp-page="/Index">Администрирование</a>
+    }
 </div>

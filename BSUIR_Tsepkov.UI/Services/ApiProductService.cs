@@ -2,6 +2,7 @@ using System.Net.Http.Json;
 using System.Text;
 using BSUIR_Tsepkov.Domain.Entities;
 using BSUIR_Tsepkov.Domain.Models;
+using BSUIR_Tsepkov.UI.Services.Authentication;
 
 namespace BSUIR_Tsepkov.UI.Services
 {
@@ -9,11 +10,14 @@ namespace BSUIR_Tsepkov.UI.Services
     {
         private readonly HttpClient _httpClient;
         private readonly ILogger<ApiProductService> _logger;
+        private readonly ITokenAccessor _tokenAccessor;
         private readonly string _pageSize;
 
-        public ApiProductService(HttpClient httpClient, IConfiguration configuration, ILogger<ApiProductService> logger)
+        public ApiProductService(HttpClient httpClient, IConfiguration configuration, ILogger<ApiProductService> logger,
+            ITokenAccessor tokenAccessor)
         {
             _httpClient = httpClient;
+            _tokenAccessor = tokenAccessor;
             _logger = logger;
             _pageSize = configuration["ItemsPerPage"] ?? "3";
         }
@@ -61,6 +65,7 @@ namespace BSUIR_Tsepkov.UI.Services
 
         public async Task<ResponseData<Product>> CreateProductAsync(Product product, IFormFile? formFile)
         {
+            await _tokenAccessor.SetAuthorizationHeaderAsync(_httpClient);
             var response = await _httpClient.PostAsJsonAsync("products", product);
             if (!response.IsSuccessStatusCode)
             {
@@ -78,6 +83,7 @@ namespace BSUIR_Tsepkov.UI.Services
 
         public async Task UpdateProductAsync(int id, Product product, IFormFile? formFile)
         {
+            await _tokenAccessor.SetAuthorizationHeaderAsync(_httpClient);
             var response = await _httpClient.PutAsJsonAsync($"products/{id}", product);
             if (!response.IsSuccessStatusCode)
             {
@@ -91,6 +97,7 @@ namespace BSUIR_Tsepkov.UI.Services
 
         public async Task DeleteProductAsync(int id)
         {
+            await _tokenAccessor.SetAuthorizationHeaderAsync(_httpClient);
             var response = await _httpClient.DeleteAsync($"products/{id}");
             if (!response.IsSuccessStatusCode)
             {

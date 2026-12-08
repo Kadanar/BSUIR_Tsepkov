@@ -98,6 +98,17 @@ namespace BSUIR_Tsepkov.API.Services
                 ?? throw new KeyNotFoundException($"Товар с Id={id} не найден");
             _context.Products.Remove(entity);
             await _context.SaveChangesAsync();
+            DeleteUploadedImage(entity.Image);
+        }
+
+        // Удаляет файл изображения, загруженный через API (имя файла — Guid)
+        private void DeleteUploadedImage(string? imageUrl)
+        {
+            if (string.IsNullOrEmpty(imageUrl)) return;
+            var fileName = Path.GetFileName(new Uri(imageUrl).LocalPath);
+            if (!Guid.TryParse(Path.GetFileNameWithoutExtension(fileName), out _)) return;
+            var path = Path.Combine(_env.WebRootPath, "images", fileName);
+            if (File.Exists(path)) File.Delete(path);
         }
 
         public async Task<ResponseData<string>> SaveImageAsync(int id, IFormFile formFile)

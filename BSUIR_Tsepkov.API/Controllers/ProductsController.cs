@@ -1,6 +1,7 @@
 using BSUIR_Tsepkov.API.Services;
 using BSUIR_Tsepkov.Domain.Entities;
 using BSUIR_Tsepkov.Domain.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BSUIR_Tsepkov.API.Controllers
@@ -37,6 +38,7 @@ namespace BSUIR_Tsepkov.API.Controllers
 
         // POST: api/products
         [HttpPost]
+        [Authorize(Policy = "admin")]
         public async Task<ActionResult<ResponseData<Product>>> PostProduct(Product product)
         {
             var result = await _productService.CreateProductAsync(product);
@@ -45,6 +47,7 @@ namespace BSUIR_Tsepkov.API.Controllers
 
         // POST: api/products/5/image
         [HttpPost("{id:int}/image")]
+        [Authorize(Policy = "admin")]
         public async Task<ActionResult<ResponseData<string>>> PostImage(int id, IFormFile formFile)
         {
             var result = await _productService.SaveImageAsync(id, formFile);
@@ -53,6 +56,7 @@ namespace BSUIR_Tsepkov.API.Controllers
 
         // PUT: api/products/5
         [HttpPut("{id:int}")]
+        [Authorize(Policy = "admin")]
         public async Task<IActionResult> PutProduct(int id, Product product)
         {
             try
@@ -68,6 +72,7 @@ namespace BSUIR_Tsepkov.API.Controllers
 
         // DELETE: api/products/5
         [HttpDelete("{id:int}")]
+        [Authorize(Policy = "admin")]
         public async Task<IActionResult> DeleteProduct(int id)
         {
             try
