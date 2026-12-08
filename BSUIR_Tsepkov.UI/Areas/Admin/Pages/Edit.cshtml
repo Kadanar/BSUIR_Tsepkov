@@ -1,0 +1,24 @@
+@page "{id:int}"
+@model EditModel
+@{
+    ViewData["Title"] = "Изменение товара";
+}
+
+<h1>Изменение товара</h1>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form method="post" enctype="multipart/form-data">
+            <input type="hidden" asp-for="Product.Id" />
+            <input type="hidden" asp-for="Product.Image" />
+            <input type="hidden" asp-for="Product.MimeType" />
+            <partial name="_ProductForm" model="Model" />
+            <button type="submit" class="btn btn-primary">Сохранить</button>
+            <a asp-page="./Index" class="btn btn-secondary">К списку</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

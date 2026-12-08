@@ -1,0 +1,21 @@
+@page
+@model CreateModel
+@{
+    ViewData["Title"] = "Новый товар";
+}
+
+<h1>Новый товар</h1>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form method="post" enctype="multipart/form-data">
+            <partial name="_ProductForm" model="Model" />
+            <button type="submit" class="btn btn-primary">Создать</button>
+            <a asp-page="./Index" class="btn btn-secondary">К списку</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

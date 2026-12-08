@@ -1,0 +1,66 @@
+@using BSUIR_Tsepkov.Domain.Entities
+@using BSUIR_Tsepkov.Domain.Models
+@model ListModel<Product>
+@{
+    ViewData["Title"] = "Каталог";
+    var categories = (List<Category>)ViewData["Categories"]!;
+    var currentCategory = (string)ViewData["CurrentCategory"]!;
+    var category = ViewData["CategoryNormalizedName"] as string;
+}
+
+<h1>Каталог зоомагазина «Волчонок»</h1>
+
+<div class="row">
+    <div class="col-md-2 mb-3">
+        <div class="dropdown">
+            <button class="btn btn-outline-secondary dropdown-toggle w-100" type="button"
+                    data-bs-toggle="dropdown" aria-expanded="false">
+                @currentCategory
+            </button>
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item" asp-controller="Product" asp-action="Index" asp-route-category="">Все</a></li>
+                @foreach (var item in categories)
+                {
+                    <li>
+                        <a class="dropdown-item" asp-controller="Product" asp-action="Index"
+                           asp-route-category="@item.NormalizedName">@item.Name</a>
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+
+    <div class="col-md-10">
+        @if (Model.Items.Count == 0)
+        {
+            <p>В этой категории пока нет товаров.</p>
+        }
+        <div class="row row-cols-1 row-cols-md-3 g-3 mb-3">
+            @foreach (var item in Model.Items)
+            {
+                <div class="col">
+                    <div class="card h-100">
+                        <img src="@item.Image" class="card-img-top" alt="@item.Name" style="height:180px;object-fit:cover" />
+                        <div class="card-body">
+                            <h5 class="card-title">@item.Name</h5>
+                            <p class="card-text">@item.Description</p>
+                            <span class="badge bg-secondary">@item.Price.ToString("0.00") руб</span>
+                        </div>
+                        <div class="card-footer text-center">
+                            <a class="btn btn-outline-primary" asp-controller="Cart" asp-action="Add" asp-route-id="@item.Id">
+                                В корзину <i class="fa-solid fa-cart-shopping"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <partial name="_PagerPartial" model="@(new PagerModel
+        {
+            CurrentPage = Model.CurrentPage,
+            TotalPages = Model.TotalPages,
+            PageUrl = page => Url.Action("Index", "Product", new { category, pageNo = page })!
+        })" />
+    </div>
+</div>

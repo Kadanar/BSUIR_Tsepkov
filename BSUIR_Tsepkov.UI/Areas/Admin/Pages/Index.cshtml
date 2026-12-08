@@ -1,0 +1,59 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Администрирование";
+}
+
+<h1>Товары</h1>
+
+<p>
+    <a asp-page="Create" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Добавить</a>
+</p>
+
+@if (Model.ErrorMessage != null)
+{
+    <div class="alert alert-danger">@Model.ErrorMessage</div>
+}
+
+<table class="table align-middle">
+    <thead>
+        <tr>
+            <th>Название</th>
+            <th>Описание</th>
+            <th>Категория</th>
+            <th>Цена, руб</th>
+            <th>Изображение</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Products)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.Description</td>
+                <td>@item.Category?.Name</td>
+                <td>@item.Price.ToString("0.00")</td>
+                <td><img src="@item.Image" alt="@item.Name" width="80" /></td>
+                <td class="text-nowrap">
+                    <a asp-page="./Edit" asp-route-id="@item.Id" class="btn btn-success btn-sm">
+                        <i class="fa-solid fa-pen-to-square"></i> Изменить
+                    </a>
+                    <a asp-page="./Details" asp-route-id="@item.Id" class="btn btn-info btn-sm">
+                        <i class="fa-solid fa-circle-info"></i> Подробно
+                    </a>
+                    <a asp-page="./Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">
+                        <i class="fa-solid fa-trash"></i> Удалить
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<partial name="_PagerPartial" model="@(new PagerModel
+{
+    CurrentPage = Model.CurrentPage,
+    TotalPages = Model.TotalPages,
+    PageUrl = page => Url.Page("./Index", new { pageNo = page })!
+})" />

@@ -5,6 +5,10 @@ VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BSUIR_Tsepkov.UI", "BSUIR_Tsepkov.UI\BSUIR_Tsepkov.UI.csproj", "{1B9BC4D4-7A45-45C4-84CC-A0AE2D43112A}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BSUIR_Tsepkov.Domain", "BSUIR_Tsepkov.Domain\BSUIR_Tsepkov.Domain.csproj", "{21C9010E-FAE0-4082-A8CB-C4A474EE18FD}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BSUIR_Tsepkov.API", "BSUIR_Tsepkov.API\BSUIR_Tsepkov.API.csproj", "{DF73D682-92AE-4DFD-B6C3-67A9C5492AFD}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -18,5 +22,13 @@ Global
 		{1B9BC4D4-7A45-45C4-84CC-A0AE2D43112A}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{1B9BC4D4-7A45-45C4-84CC-A0AE2D43112A}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{1B9BC4D4-7A45-45C4-84CC-A0AE2D43112A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{21C9010E-FAE0-4082-A8CB-C4A474EE18FD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{21C9010E-FAE0-4082-A8CB-C4A474EE18FD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{21C9010E-FAE0-4082-A8CB-C4A474EE18FD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{21C9010E-FAE0-4082-A8CB-C4A474EE18FD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DF73D682-92AE-4DFD-B6C3-67A9C5492AFD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DF73D682-92AE-4DFD-B6C3-67A9C5492AFD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DF73D682-92AE-4DFD-B6C3-67A9C5492AFD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DF73D682-92AE-4DFD-B6C3-67A9C5492AFD}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

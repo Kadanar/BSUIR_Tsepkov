@@ -1,0 +1,28 @@
+@model ProductFormModel
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<div class="mb-3">
+    <label asp-for="Product.Name" class="form-label"></label>
+    <input asp-for="Product.Name" class="form-control" />
+    <span asp-validation-for="Product.Name" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Product.Description" class="form-label"></label>
+    <textarea asp-for="Product.Description" class="form-control" rows="3"></textarea>
+</div>
+<div class="mb-3">
+    <label asp-for="Product.CategoryId" class="form-label"></label>
+    <select asp-for="Product.CategoryId" asp-items="Model.Categories" class="form-select"></select>
+</div>
+<div class="mb-3">
+    <label asp-for="Product.Price" class="form-label"></label>
+    <input asp-for="Product.Price" class="form-control" type="number" step="0.01" min="0.01" />
+    <span asp-validation-for="Product.Price" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Image" class="form-label">Изображение</label>
+    @if (!string.IsNullOrEmpty(Model.Product.Image))
+    {
+        <div class="mb-2"><img src="@Model.Product.Image" width="120" alt="" /></div>
+    }
+    <input asp-for="Image" type="file" accept="image/*" class="form-control" />
+</div>

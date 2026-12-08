@@ -1,0 +1,13 @@
+@page "{id:int}"
+@model DetailsModel
+@{
+    ViewData["Title"] = "Подробно";
+}
+
+<h1>Подробно</h1>
+<hr />
+<partial name="_ProductInfo" model="Model.Product" />
+<div>
+    <a asp-page="./Edit" asp-route-id="@Model.Product.Id" class="btn btn-success">Изменить</a>
+    <a asp-page="./Index" class="btn btn-secondary">К списку</a>
+</div>

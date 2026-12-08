@@ -6,11 +6,18 @@
 | Работа | Тег | Что сделано |
 |---|---|---|
 | КР1 | `KR1` | MVC-приложение: страница-макет, частичные представления меню и информации пользователя, компонент представления корзины, форма на Home/Index |
+| КР2 | `KR2` | Библиотека Domain, REST API (EF Core + SQLite) с CRUD, фильтром по категории и постраничной выдачей, каталог в виде карточек, область Admin на Razor Pages |
 
 ## Запуск
 
+Запустить оба проекта (в разных терминалах):
+
 ```
+dotnet run --project BSUIR_Tsepkov.API
 dotnet run --project BSUIR_Tsepkov.UI
 ```
 
-UI: https://localhost:7001
+- API: https://localhost:7002 (Swagger: /swagger). База SQLite `zooshop.db` создаётся и заполняется при первом запуске.
+- UI: https://localhost:7001
+
+Предметная область — зоомагазин «Волчонок»: товары (`Product`) и категории (`Category`).

@@ -1,0 +1,16 @@
+@model Product
+<div class="row">
+    <div class="col-md-3">
+        <img src="@Model.Image" alt="@Model.Name" class="img-fluid rounded" />
+    </div>
+    <dl class="row col-md-9">
+        <dt class="col-sm-3">Название</dt>
+        <dd class="col-sm-9">@Model.Name</dd>
+        <dt class="col-sm-3">Описание</dt>
+        <dd class="col-sm-9">@Model.Description</dd>
+        <dt class="col-sm-3">Категория</dt>
+        <dd class="col-sm-9">@Model.Category?.Name</dd>
+        <dt class="col-sm-3">Цена, руб</dt>
+        <dd class="col-sm-9">@Model.Price.ToString("0.00")</dd>
+    </dl>
+</div>
