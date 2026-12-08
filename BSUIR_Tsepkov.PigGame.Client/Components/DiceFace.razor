@@ -1,0 +1,24 @@
+@* Изображение грани кости *@
+<svg width="@Size" height="@Size" viewBox="0 0 100 100" class="dice-face">
+    <rect x="4" y="4" width="92" height="92" rx="16" fill="#fff" stroke="#333" stroke-width="4" />
+    @foreach (var (x, y) in Pips(Value))
+    {
+        <circle cx="@x" cy="@y" r="9" fill="@(Value == 1 ? "#d63384" : "#222")" />
+    }
+</svg>
+
+@code {
+    [Parameter] public int Value { get; set; }
+    [Parameter] public int Size { get; set; } = 90;
+
+    private static IEnumerable<(int, int)> Pips(int value) => value switch
+    {
+        1 => new[] { (50, 50) },
+        2 => new[] { (28, 28), (72, 72) },
+        3 => new[] { (28, 28), (50, 50), (72, 72) },
+        4 => new[] { (28, 28), (72, 28), (28, 72), (72, 72) },
+        5 => new[] { (28, 28), (72, 28), (50, 50), (28, 72), (72, 72) },
+        6 => new[] { (28, 25), (72, 25), (28, 50), (72, 50), (28, 75), (72, 75) },
+        _ => Array.Empty<(int, int)>()
+    };
+}

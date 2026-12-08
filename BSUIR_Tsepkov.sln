@@ -11,6 +11,12 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BSUIR_Tsepkov.API", "BSUIR_
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BSUIR_Tsepkov.Tests", "BSUIR_Tsepkov.Tests\BSUIR_Tsepkov.Tests.csproj", "{E20F9124-7049-4B2F-B524-F65D85547514}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BSUIR_Tsepkov.PigGame", "BSUIR_Tsepkov.PigGame\BSUIR_Tsepkov.PigGame.csproj", "{85E27319-F284-46CE-AF3F-285F26B8F37C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BSUIR_Tsepkov.PigGame.Client", "BSUIR_Tsepkov.PigGame.Client\BSUIR_Tsepkov.PigGame.Client.csproj", "{07811F2D-BDDE-478E-9514-EED20F46697B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BSUIR_Tsepkov.PigGame.Shared", "BSUIR_Tsepkov.PigGame.Shared\BSUIR_Tsepkov.PigGame.Shared.csproj", "{FF0A4CEC-4C97-4027-BF29-40FF49A0CC9C}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -36,5 +42,17 @@ Global
 		{E20F9124-7049-4B2F-B524-F65D85547514}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{E20F9124-7049-4B2F-B524-F65D85547514}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{E20F9124-7049-4B2F-B524-F65D85547514}.Release|Any CPU.Build.0 = Release|Any CPU
+		{85E27319-F284-46CE-AF3F-285F26B8F37C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{85E27319-F284-46CE-AF3F-285F26B8F37C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{85E27319-F284-46CE-AF3F-285F26B8F37C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{85E27319-F284-46CE-AF3F-285F26B8F37C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{07811F2D-BDDE-478E-9514-EED20F46697B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{07811F2D-BDDE-478E-9514-EED20F46697B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{07811F2D-BDDE-478E-9514-EED20F46697B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{07811F2D-BDDE-478E-9514-EED20F46697B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FF0A4CEC-4C97-4027-BF29-40FF49A0CC9C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FF0A4CEC-4C97-4027-BF29-40FF49A0CC9C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FF0A4CEC-4C97-4027-BF29-40FF49A0CC9C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FF0A4CEC-4C97-4027-BF29-40FF49A0CC9C}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

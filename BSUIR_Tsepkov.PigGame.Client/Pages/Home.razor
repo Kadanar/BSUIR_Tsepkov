@@ -1,0 +1,166 @@
+@page "/"
+@using BSUIR_Tsepkov.PigGame.Client.Components
+@using BSUIR_Tsepkov.PigGame.Client.Services
+@using BSUIR_Tsepkov.PigGame.Shared
+@implements IDisposable
+@inject GameClient Game
+
+<PageTitle>Свинья — игра в кости</PageTitle>
+
+<h1>Свинья</h1>
+
+@if (Game.Error != null)
+{
+    <div class="alert alert-danger alert-dismissible">
+        @Game.Error
+        <button type="button" class="btn-close" @onclick="() => Game.Error = null"></button>
+    </div>
+}
+
+@if (!Game.IsConnected)
+{
+    <p>Подключение к серверу...</p>
+}
+else if (Game.State is null)
+{
+    @* Лобби: создание партии и список столов *@
+    <div class="row g-4">
+        <div class="col-md-5">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Новая партия</h5>
+                    <div class="mb-2">
+                        <label class="form-label">Ваше имя</label>
+                        <input class="form-control" @bind="playerName" maxlength="20" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Название стола</label>
+                        <input class="form-control" @bind="gameName" maxlength="30" placeholder="необязательно" />
+                    </div>
+                    <button class="btn btn-primary" @onclick="CreateGame">Создать стол</button>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-7">
+            <h5>Столы</h5>
+            @if (Game.Games.Count == 0)
+            {
+                <p class="text-muted">Пока нет ни одного стола. Создайте свой.</p>
+            }
+            else
+            {
+                <table class="table align-middle">
+                    <thead><tr><th>Стол</th><th>Игроков</th><th>Состояние</th><th></th></tr></thead>
+                    <tbody>
+                        @foreach (var g in Game.Games)
+                        {
+                            <tr>
+                                <td>@g.GameName</td>
+                                <td>@g.PlayersCount</td>
+                                <td>@StatusText(g.Status)</td>
+                                <td class="text-end">
+                                    <button class="btn btn-outline-success btn-sm"
+                                            disabled="@(g.Status == GameStatus.InProgress)"
+                                            @onclick="() => JoinGame(g.GameId)">Присоединиться</button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
+    </div>
+
+    <details class="mt-4">
+        <summary>Правила</summary>
+        <p class="mt-2">
+            Игроки по очереди бросают одну кость. Выпавшие очки копятся в серии, бросать можно сколько угодно раз.
+            Если выпала единица, очки серии сгорают и ход переходит следующему игроку.
+            Нажав «Хватит», игрок записывает очки серии в свой счёт.
+            Побеждает тот, кто первым наберёт 100 очков.
+        </p>
+    </details>
+}
+else
+{
+    var state = Game.State;
+    <h4>
+        Стол «@state.GameName»
+        <span class="badge bg-info text-dark">@StatusText(state.Status)</span>
+    </h4>
+
+    <GameBoard State="state" MyConnectionId="@Game.MyConnectionId" />
+
+    <div class="my-3">
+        @if (state.Status == GameStatus.InProgress)
+        {
+            if (Game.IsMyTurn)
+            {
+                <button class="btn btn-primary btn-lg me-2" @onclick="Game.RollAsync">Бросить кость</button>
+                <button class="btn btn-success btn-lg me-2" disabled="@(state.TurnScore == 0)" @onclick="Game.HoldAsync">
+                    Хватит (+@state.TurnScore)
+                </button>
+            }
+            else
+            {
+                <span class="me-3">Ходит <b>@Game.CurrentPlayer?.Name</b>. Ждите своей очереди.</span>
+            }
+        }
+        else
+        {
+            if (state.Status == GameStatus.Finished && state.WinnerName != null)
+            {
+                <div class="alert alert-success">Победитель: <b>@state.WinnerName</b>!</div>
+            }
+            if (Game.IsHost)
+            {
+                <button class="btn btn-primary me-2" disabled="@(!Game.CanStart)" @onclick="Game.StartAsync">
+                    @(state.Status == GameStatus.Finished ? "Новая партия" : "Начать игру")
+                </button>
+                @if (state.Players.Count < 2)
+                {
+                    <span class="text-muted me-3">Ждём второго игрока...</span>
+                }
+            }
+            else
+            {
+                <span class="text-muted me-3">Ждём, когда создатель стола начнёт игру.</span>
+            }
+        }
+        <button class="btn btn-outline-danger" @onclick="Game.LeaveAsync">Выйти из-за стола</button>
+    </div>
+
+    <h6>События</h6>
+    <ul class="list-unstyled small text-muted">
+        @foreach (var line in state.Log)
+        {
+            <li>@line</li>
+        }
+    </ul>
+}
+
+@code {
+    private string playerName = string.Empty;
+    private string gameName = string.Empty;
+
+    protected override async Task OnInitializedAsync()
+    {
+        Game.Changed += OnChanged;
+        await Game.ConnectAsync();
+    }
+
+    private void OnChanged() => InvokeAsync(StateHasChanged);
+
+    private Task CreateGame() => Game.CreateGameAsync(gameName, playerName);
+
+    private Task JoinGame(string gameId) => Game.JoinGameAsync(gameId, playerName);
+
+    private static string StatusText(GameStatus status) => status switch
+    {
+        GameStatus.WaitingForPlayers => "ожидание игроков",
+        GameStatus.InProgress => "идёт игра",
+        _ => "завершена"
+    };
+
+    public void Dispose() => Game.Changed -= OnChanged;
+}

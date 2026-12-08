@@ -26,6 +26,7 @@
   <ItemGroup>
     <ProjectReference Include="..\BSUIR_Tsepkov.UI\BSUIR_Tsepkov.UI.csproj" />
     <ProjectReference Include="..\BSUIR_Tsepkov.API\BSUIR_Tsepkov.API.csproj" />
+    <ProjectReference Include="..\BSUIR_Tsepkov.PigGame\BSUIR_Tsepkov.PigGame.csproj" />
   </ItemGroup>
 
 </Project>

@@ -1,0 +1,61 @@
+@using BSUIR_Tsepkov.PigGame.Shared
+@* Игровое поле: игроки со счётом, кость и очки текущей серии *@
+
+<div class="row g-4">
+    <div class="col-md-7">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Игрок</th>
+                    <th class="text-end">Счёт</th>
+                    <th style="width:40%">До @State.TargetScore</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (var i = 0; i < State.Players.Count; i++)
+                {
+                    var player = State.Players[i];
+                    var isCurrent = State.Status == GameStatus.InProgress && i == State.CurrentPlayerIndex;
+                    var percent = Math.Min(100, player.TotalScore * 100 / State.TargetScore);
+                    <tr class="@(isCurrent ? "table-warning" : "")">
+                        <td>
+                            @if (isCurrent) { <span title="Ходит">🎲</span> }
+                            @player.Name
+                            @if (player.ConnectionId == MyConnectionId) { <span class="badge bg-primary ms-1">вы</span> }
+                            @if (i == 0) { <span class="badge bg-secondary ms-1">создатель</span> }
+                            @if (player.Name == State.WinnerName) { <span class="badge bg-success ms-1">победитель</span> }
+                        </td>
+                        <td class="text-end fw-bold">@player.TotalScore</td>
+                        <td>
+                            <div class="progress" role="progressbar">
+                                <div class="progress-bar bg-success" style="width:@(percent)%"></div>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="col-md-5 text-center">
+        @if (State.LastRoll is int roll)
+        {
+            <DiceFace Value="roll" />
+            <div class="mt-2 text-muted">Последний бросок: @roll</div>
+        }
+        else
+        {
+            <DiceFace Value="0" />
+            <div class="mt-2 text-muted">Кость ещё не брошена</div>
+        }
+        @if (State.Status == GameStatus.InProgress)
+        {
+            <div class="fs-4 mt-2">В серии: <b>@State.TurnScore</b></div>
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public GameState State { get; set; } = default!;
+    [Parameter] public string? MyConnectionId { get; set; }
+}
